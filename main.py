@@ -7,15 +7,9 @@ def get_tridiagonal_determinant(matrix: list[list[int]]) -> int:
     :raises Exception: если matrix не является такой матрицей
     :return: значение определителя
     """
+    validate_matrix(matrix)
+
     n = len(matrix)
-
-    if n == 0:
-        raise Exception("Пустая матрица")
-
-    for row in matrix:
-        if len(row) != n:
-            raise Exception("Неквадратная матрица")
-
     a = matrix[0][0]
     b = matrix[0][1] if n > 1 else 0
     c = matrix[1][0] if n > 1 else 0
@@ -43,6 +37,16 @@ def get_tridiagonal_determinant(matrix: list[list[int]]) -> int:
         d0, d1 = d1, a * d1 - b * c * d0
 
     return d1
+
+
+def validate_matrix(matrix: list[list[int]]):
+    n = len(matrix)
+    if n == 0:
+        raise Exception("Пустая матрица")
+
+    for row in matrix:
+        if len(row) != n:
+            raise Exception("Неквадратная матрица")
 
 
 def main():
