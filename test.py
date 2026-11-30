@@ -49,6 +49,28 @@ class TestTridiagonalDeterminant(unittest.TestCase):
         matrix = [[2, -3, 0, 0], [5, 2, -3, 0], [0, 5, 2, -3], [0, 0, 5, 2]]
         self.assertEqual(get_tridiagonal_determinant(matrix), 421)
 
+    def test_empty_row(self):
+        """Проверяет матрицу с пустой строкой"""
+        matrix = [[]]
+        with self.assertRaises(Exception) as ex:
+            get_tridiagonal_determinant(matrix)
+
+        self.assertNotIsInstance(ex.exception, IndexError)
+
+    def test_short_row(self):
+        """Проверяет матрицу со строками разной длины"""
+        matrix = [[1, 2], [3]]
+
+        with self.assertRaises(Exception) as ex:
+            get_tridiagonal_determinant(matrix)
+
+        self.assertNotIsInstance(ex.exception, IndexError)
+
+    def test_different_diagonal(self):
+        """Проверяет постоянство элементов главной диагонали"""
+        matrix = [[1, 2], [3, 4]]
+        self.assertRaises(Exception, get_tridiagonal_determinant, matrix)
+
 
 if __name__ == "__main__":
     unittest.main()

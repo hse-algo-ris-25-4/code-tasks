@@ -12,6 +12,10 @@ def get_tridiagonal_determinant(matrix: list[list[int]]) -> int:
     if n == 0:
         raise Exception("Пустая матрица")
 
+    for row in matrix:
+        if len(row) != n:
+            raise Exception("Неквадратная матрица")
+
     a = matrix[0][0]
     b = matrix[0][1] if n > 1 else 0
     c = matrix[1][0] if n > 1 else 0
