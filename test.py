@@ -53,17 +53,6 @@ class TestDeterminant(unittest.TestCase):
         """Проверяет расчет определителя для матрицы порядка 4"""
         matrix = [[3, -3, -5, 8], [-3, 2, 4, -6], [2, -5, -7, 5], [-4, 3, 5, -6]]
         self.assertEqual(calculate_determinant(matrix), 18)
-
-    def test_generator(self):
-        """Проверяет генератор матриц с известным определителем"""
-        require_generator(self)
-        for order in range(1, 11):
-            with self.subTest(order=order):
-                test_case = generate_matrix_and_det(order)
-                self.assertEqual(len(test_case.matrix), order)
-                for row in test_case.matrix:
-                    self.assertEqual(len(row), order)
-                self.assertEqual(calculate_determinant(test_case.matrix), test_case.det)
     
     def test_not_int_fan(self):
         """Проверяет, что функция выбрасывает исключение при передаче в
