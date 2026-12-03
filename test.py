@@ -1,9 +1,9 @@
+import sys
 import unittest
 
 from main import calculate_determinant
 from matrix_generator import generate_matrix_and_det
 
-import sys
 sys.setrecursionlimit(3000)
 
 
@@ -53,7 +53,7 @@ class TestDeterminant(unittest.TestCase):
         """Проверяет расчет определителя для матрицы порядка 4"""
         matrix = [[3, -3, -5, 8], [-3, 2, 4, -6], [2, -5, -7, 5], [-4, 3, 5, -6]]
         self.assertEqual(calculate_determinant(matrix), 18)
-    
+
     def test_not_int_fan(self):
         """Проверяет, что функция выбрасывает исключение при передаче в
         параметр матрицы с не целым значением"""
